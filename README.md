@@ -72,3 +72,27 @@ The [Infrastructure Intelligence dashboard](docs/INFRASTRUCTURE_DASHBOARD.md) us
 The [Detection Intelligence dashboard](docs/DETECTION_DASHBOARD.md) turns the same imported detection library into coverage analytics: content mix, framework and language coverage, framework × language density, MITRE ATT&CK mappings read only where a rule states one, declared telemetry, and the gap between exposed frameworks and published detection content. Its charts are computed at build time from `data/detection-library.json` and the cached snapshot, so no visitor request reaches a provider.
 
 The Detections catalog imports MIT-licensed behavioral KQL and Suricata content from Secure Data Solutions. The mrvcode playbook has an upstream link index for behavioral queries, templates, and its analytics rule. Linked items are counted separately in Detection Intelligence.
+
+
+How to Use It
+
+• Start the Dev Server:bash
+docker compose up dev
+Use code with caution.
+Then open http://localhost:4321/offensive-ai-intel/ in your browser. Changes you make locally will hot-reload automatically.
+• Run Validation, Checks, and Tests:bash
+docker compose run --rm test
+Use code with caution.
+• Build and Preview Production:bash
+docker compose up --build preview
+Use code with caution.
+(Note: Stop the dev container first so both don't compete for port 4321.)
+
+Key Notes
+
+• Host Binding (--host 0.0.0.0): Frameworks using port 4321 (like Astro) bind to localhost inside the container by default. Passing -- --host 0.0.0.0 makes it accessible on your host machine's localhost:4321.
+• Profiles (profiles: [tools]): Putting test and preview under a profile prevents them from starting automatically when you run a plain docker compose up.
+If you'd like to refine this setup, let me know:
+• Package.json scripts (to verify if --host is already configured or if your preview uses a different port)
+• Deployment target (e.g., if you plan to serve the built static files via Nginx in production instead of npm run preview)
+
