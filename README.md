@@ -2,7 +2,7 @@
 
 Tracking the evolution of AI-enabled offensive cyber operations. This is a static, open threat intelligence publication for source-backed reporting, infrastructure hunting, indicators, resources, threat actors, and defensive detections.
 
-**Project site** · <https://fareedfauzi.github.io/offensive-ai-intel/>
+**Project site** · <http://host/intel-ai/>
 
 ## Local development
 
