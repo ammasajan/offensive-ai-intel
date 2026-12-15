@@ -88,11 +88,37 @@ docker compose up --build preview
 Use code with caution.
 (Note: Stop the dev container first so both don't compete for port 4321.)
 
-Key Notes
+## How to Use It
 
-• Host Binding (--host 0.0.0.0): Frameworks using port 4321 (like Astro) bind to localhost inside the container by default. Passing -- --host 0.0.0.0 makes it accessible on your host machine's localhost:4321.
-• Profiles (profiles: [tools]): Putting test and preview under a profile prevents them from starting automatically when you run a plain docker compose up.
+* **Start the Dev Server:**
+
+  ```bash
+  docker compose up dev
+  ```
+
+  Then open `http://localhost:4321/offensive-ai-intel/` in your browser. Changes you make locally will hot-reload automatically.
+
+* **Run Validation, Checks, and Tests:**
+
+  ```bash
+  docker compose run --rm test
+  ```
+
+* **Build and Preview Production:**
+
+  ```bash
+  docker compose up --build preview
+  ```
+
+  *(Note: Stop the `dev` container first so both don't compete for port `4321`.)*
+
+## Key Notes
+
+* **Host Binding (`--host 0.0.0.0`):** Frameworks using port `4321` (like Astro) bind to `localhost` inside the container by default. Passing `-- --host 0.0.0.0` makes it accessible on your host machine's `localhost:4321`.
+* **Profiles (`profiles: [tools]`):** Putting `test` and `preview` under a profile prevents them from starting automatically when you run a plain `docker compose up`.
+
 If you'd like to refine this setup, let me know:
-• Package.json scripts (to verify if --host is already configured or if your preview uses a different port)
-• Deployment target (e.g., if you plan to serve the built static files via Nginx in production instead of npm run preview)
+
+* `package.json` scripts (to verify if `--host` is already configured or if your preview uses a different port)
+* Deployment target (e.g., if you plan to serve the built static files via Nginx in production instead of `npm run preview`)
 
