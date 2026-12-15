@@ -12,7 +12,7 @@ import Footer from '../components/Footer.astro';
 const { title, description, updated, rss, accent = 'violet', heading = title, hideDescription = false } = Astro.props as {
   title: string; description: string; updated?: string; accent?: string; heading?: string; hideDescription?: boolean; rss?: { title: string; href: string };
 };
-const siteName = 'Offensive AI Threat Intelligence';
+const siteName = 'Threat Intel - BIT';
 const pageTitle = `${title} | ${siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
